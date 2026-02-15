@@ -1,23 +1,53 @@
-import logo from './logo.svg';
 import './App.css';
+import ClickCount from './Component/ClickCounter';
+import Amelioration from './Component/Amelioration';
+import { useEffect, useState } from 'react';
+import data from './Data.json';
+import Statique from './Component/Statique';
 
-function App() {
+function App(props) {
+  const [cookies, setCookies] = useState(props.count);
+  const [amelioration, setAmelioration] = useState(data);
+  const [productionAuto, setProductionAuto] = useState(0);
+
+  useEffect(() => {
+    setInterval(setProductionAuto(productionAuto + 1), 100);
+    return () => clearInterval();
+  })
+
+  useEffect(() => {
+    const savedCookies = localStorage.getItem("cookies");
+    const savedAmelioration = localStorage.getItem("ameliorations");
+
+    if (savedCookies !== null) {
+      setCookies(Number(savedCookies));
+    }
+
+    if (savedAmelioration !== null) {
+      setAmelioration(JSON.parse(savedAmelioration));
+    }
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem("cookie", cookies);
+    localStorage.setItem("amélioration", amelioration);
+  }, [cookies, amelioration])
+
+  
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <ClickCount/>
+      {amelioration.map( (ameliorations, index) =>( 
+      <Amelioration
+        key = {index}
+        nom = {ameliorations.nom} 
+        cout = {ameliorations.cout}
+        bonus = {ameliorations.bonus}
+        image = {ameliorations.image}/>
+      ))}
+      <Statique />
+      
     </div>
   );
 }

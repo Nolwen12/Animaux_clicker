@@ -1,0 +1,9 @@
+[
+  {"nom":"Chat","cout":10,"bonus":5,"image":"https://placekitten.com/200/200"},
+  {"nom":"Chien","cout":20,"bonus":10,"image":"https://placedog.net/200/200"},
+  {"nom":"Loup","cout":35,"bonus":15,"image":"https://via.placeholder.com/200?text=Loup"},
+  {"nom":"Renard","cout":50,"bonus":20,"image":"https://via.placeholder.com/200?text=Renard"},
+  {"nom":"Tigre","cout":75,"bonus":25,"image":"https://via.placeholder.com/200?text=Tigre"},
+  {"nom":"Lion","cout":85,"bonus":30,"image":"https://via.placeholder.com/200?text=Lion"},
+  {"nom":"Léopard","cout":100,"bonus":35,"image":"https://via.placeholder.com/200?text=Léopard"}
+]
